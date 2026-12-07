@@ -24,6 +24,4 @@ keywords:
   - CT-FFR
   - datasets
   - pretrained models
-# version: "1.0.0"
-# date-released: "YYYY-MM-DD"
-# doi: "10.5281/zenodo.XXXXXXX"  # Zenodo concept DOI, add after the first release
+doi: "10.5281/zenodo.24948283"  # Zenodo concept DOI (all versions)

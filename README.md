@@ -13,7 +13,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg" alt="License: CC0-1.0"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome"></a>
-  <!-- Zenodo DOI badge will be added after the v1.0.0 release -->
+  <a href="https://doi.org/10.5281/zenodo.24948283"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24948283.svg" alt="DOI"></a>
 </p>
 
 A curated collection of public datasets, research papers, pretrained models, benchmarks, and open-source software for **Cardiac Computed Tomography (Cardiac CT)** and **Coronary CT Angiography (CCTA)**.
@@ -544,7 +544,21 @@ Contributions are welcome! Please read the [contribution guidelines](CONTRIBUTIN
 
 ## Citation
 
-If you find this repository useful in your research, please cite it using the metadata in [CITATION.cff](CITATION.cff) (GitHub: *"Cite this repository"* button).
+If you find this repository useful in your research, please cite it:
+
+> Özel, M., & Kılıçarslan, B. *Awesome Cardiac CT: A Curated Repository of Datasets, Research Papers, Pretrained Models, and Open-Source Tools for Cardiac and Coronary CT Analysis.* Zenodo. https://doi.org/10.5281/zenodo.24948283
+
+```bibtex
+@misc{ozel_awesome_cardiac_ct,
+  author    = {Özel, Mehdi and Kılıçarslan, Burak},
+  title     = {Awesome Cardiac CT: A Curated Repository of Datasets, Research Papers, Pretrained Models, and Open-Source Tools for Cardiac and Coronary CT Analysis},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24948283},
+  url       = {https://doi.org/10.5281/zenodo.24948283}
+}
+```
+
+The DOI always resolves to the latest version. Citation metadata is also available in [CITATION.cff](CITATION.cff) (GitHub: *"Cite this repository"* button).
 
 ## License
 
