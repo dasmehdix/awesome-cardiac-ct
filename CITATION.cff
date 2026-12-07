@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this list in your research, please cite it as below."
+type: dataset
+title: "Awesome Cardiac CT: A Curated Repository of Datasets, Research Papers, Pretrained Models, and Open-Source Tools for Cardiac and Coronary CT Analysis"
+abstract: "A curated list of cardiac CT and coronary CT angiography (CCTA) datasets, research papers, pretrained AI models, benchmarks, and open-source tools."
+authors:
+  - family-names: "TODO"
+    given-names: "TODO"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+repository-code: "https://github.com/dasmehdix/awesome-cardiac-ct"
+url: "https://github.com/dasmehdix/awesome-cardiac-ct"
+license: CC0-1.0
+keywords:
+  - cardiac CT
+  - coronary CT angiography
+  - CCTA
+  - medical imaging
+  - deep learning
+  - coronary artery segmentation
+  - calcium scoring
+  - CT-FFR
+  - datasets
+  - pretrained models
+# version: "1.0.0"
+# date-released: "YYYY-MM-DD"
+# doi: "10.5281/zenodo.XXXXXXX"  # Zenodo concept DOI, add after the first release
