@@ -4,9 +4,12 @@ type: dataset
 title: "Awesome Cardiac CT: A Curated Repository of Datasets, Research Papers, Pretrained Models, and Open-Source Tools for Cardiac and Coronary CT Analysis"
 abstract: "A curated list of cardiac CT and coronary CT angiography (CCTA) datasets, research papers, pretrained AI models, benchmarks, and open-source tools."
 authors:
-  - family-names: "TODO"
-    given-names: "TODO"
-    # orcid: "https://orcid.org/0000-0000-0000-0000"
+  - family-names: "Özel"
+    given-names: "Mehdi"
+    orcid: "https://orcid.org/0009-0007-4212-1272"
+  - family-names: "Kılıçarslan"
+    given-names: "Burak"
+    orcid: "https://orcid.org/0009-0005-7995-7650"
 repository-code: "https://github.com/dasmehdix/awesome-cardiac-ct"
 url: "https://github.com/dasmehdix/awesome-cardiac-ct"
 license: CC0-1.0
