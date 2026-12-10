@@ -57,6 +57,7 @@ What makes this list different: every entry aims to bring together the **paper, 
   - [Stenosis Detection & Quantification](#stenosis-detection--quantification)
   - [Coronary Artery Calcium Scoring](#coronary-artery-calcium-scoring)
   - [CT-FFR & Hemodynamic Analysis](#ct-ffr--hemodynamic-analysis)
+  - [CAD Diagnosis & Risk Prediction](#cad-diagnosis--risk-prediction)
   - [Coronary Anomalies](#coronary-anomalies)
   - [Cardiac Chamber Segmentation](#cardiac-chamber-segmentation)
   - [Aortic Segmentation & Analysis](#aortic-segmentation--analysis)
@@ -259,46 +260,83 @@ Papers are listed newest first. Columns:
 | Paper | Venue | Year | Dataset | Code | Weights | Ext. Val. | Metrics |
 |---|:---:|:---:|---|:---:|:---:|:---:|---|
 | [ImageCAS-X: a dataset and benchmark for coronary artery segmentation and centerline extraction in coronary CT angiography](https://arxiv.org/abs/2608.30404) | arXiv | 2026 | ImageCAS-X | [✅](https://github.com/kitbransby/ImageCAS-X) | [✅](https://doi.org/10.5281/zenodo.21887809) | ❌ | Best (CAS-Net): DSC 91.2%, clDice 93.3%, HD95 2.99 mm (ImageCAS-X test, n=160); 8 methods benchmarked |
-| [An Automated Framework Integrating Deep Learning and Anatomical Reasoning for Cardiac Phenotyping From CCTA](https://github.com/HarryTRAN207/CardiacCT-Research) (coronary segmentation, vessel labeling, PCAT, EAT, CAC) | In preparation | 2026 | ImageCAS, ImageCAS-X, COCA | [✅](https://github.com/HarryTRAN207/CardiacCT-Research) | ⚠️ | ✅ | ImageCAS Dice 83.5% (4 splits); ImageCAS-X lumen Dice 91.3%, clDice 94.0% (test, n=160); 4 main vessels correctly labeled in 87.1% |
+| [An Automated Framework Integrating Deep Learning and Anatomical Reasoning for Cardiac Phenotyping From CCTA](https://github.com/HarryTRAN207/CardiacCT-Research) (coronary segmentation, vessel labeling, PCAT, EAT, CAC) | In preparation | 2026 | ImageCAS, ImageCAS-X, COCA; external: MultiD4CAD, Visual Lab | [✅](https://github.com/HarryTRAN207/CardiacCT-Research) | ⚠️ | ✅ | ImageCAS Dice 83.5% (4 splits); ImageCAS-X lumen Dice 91.3%, clDice 94.0% (test, n=160); 4 main vessels correctly labeled in 87.1% |
+| [Global–Local Feature Fusion and SIREN-enhanced geometric supervision for coronary artery segmentation in CCTA](https://doi.org/10.1016/j.compmedimag.2026.102809) | CMIG | 2026 | ImageCAS (1,000); private (200) | ❌ | ❌ | ❌ | Dice 83.1%, clDice 87.1% (ImageCAS, 5-fold CV) |
+| [C2R: A Coarse-to-Refine Centerline-Aware Multi-Task Learning Framework for Coronary Artery Segmentation in CCTA](https://doi.org/10.1109/CVIDL70130.2026.11637838) | CVIDL | 2026 | ImageCAS | ❌ | ❌ | ❌ | Dice 89.8%, clDice 89.7% (ImageCAS) |
+| [A Semi-Supervised 3D CCTA Coronary Artery Segmentation Approach Based on Perturbation Consistency and Discrepancy-Aware Weighting](https://doi.org/10.3390/app16168035) (PCDW-Net) | Appl Sci | 2026 | ASOCA; private (40) | ❌ | ❌ | ❌ | Dice 85.4% with 20% labels (ASOCA) |
+| [A novel hybrid segmentation method coupled with deep learning for coronary artery extraction from coronary CT angiography](https://doi.org/10.1007/s10554-026-03643-7) | Int J Cardiovasc Imaging | 2026 | Private (457 train, 5 centers); ASOCA (external) | ❌ | ❌ | ✅ | Dice 0.92 (internal), 0.82 (ASOCA) |
+| [Optimising Generalisable Deep Learning Models for CT Coronary Segmentation: A Multifactorial Evaluation](https://doi.org/10.1007/s10278-025-01677-2) | J Imaging Inform Med | 2026 | ASOCA (train); GeoCAD (70, external) | ❌ | ❌ | ✅ | Dice 0.85–0.90 (ASOCA hold-out), 0.79–0.82 (GeoCAD) |
+| [Geometric-topological deep transfer learning for precise vessel segmentation in 3D medical volumes](https://doi.org/10.1038/s41746-025-02061-8) (FlowAxis) | npj Digit Med | 2026 | ASOCA, ImageCAS, HaN-Seg, private head & neck CTA | ❌ | ❌ | — | Dice +4.2–7.3% over baselines; lower topology (Betti) error on ASOCA |
+| [Semi-supervised coronary artery segmentation based on latent information cross-supervision](https://doi.org/10.1016/j.bspc.2025.109182) (LIS-Net) | BSPC | 2026 | ASOCA; ImageCAS subset (200); private (152) | [⚠️](https://github.com/YueZhang1029/LIS-Net) | ❌ | ❌ | Dice 79.5% (ASOCA), 76.6% (ImageCAS) |
+| [A topology-preserving three-stage framework for fully-connected coronary artery extraction](https://doi.org/10.1016/j.media.2025.103578) (CorSegRec) | MedIA | 2025 | ASOCA; private (100) | ❌ | ❌ | ❌ | Dice 88.5% (ASOCA, 5-fold CV) |
 | [ImageCAS: A Large-Scale Dataset and Benchmark for Coronary Artery Segmentation based on Computed Tomography Angiography Images](https://doi.org/10.1016/j.compmedimag.2023.102287) | CMIG | 2023 | ImageCAS | ⚠️ | ❌ | ❌ | Dice 82.96% (ImageCAS, 4-fold CV) |
 
 ### Centerline Extraction & Vessel Tracking
 
 | Paper | Venue | Year | Dataset | Code | Weights | Ext. Val. | Metrics |
 |---|:---:|:---:|---|:---:|:---:|:---:|---|
-| | | | | | | | |
-
-<!-- Candidates to verify: CNNTracker -->
+| [Beyond Segmentation: Enriching ImageCAS with Coronary Ostia Landmarks, Rooted Centerline Graphs, and Open-Weight Localization Models](https://arxiv.org/abs/2611.09714) | arXiv | 2026 | ImageCAS (1,000); test on ImageCAS, CAT08, ASOCA (58) | [✅](https://github.com/AAMIASoftwares-research/HCATOstiaLocalizationRelease) | [✅](https://doi.org/10.5281/zenodo.23399623) | ✅ | Ostia median error 0.70–0.87 mm; centerlines cover 99.5% of ASOCA reference length |
+| [SeqSeg: Learning Local Segments for Automatic Vascular Model Construction](https://doi.org/10.1007/s10439-024-03611-z) – aorta / aortofemoral; coronary weights added later | Ann Biomed Eng | 2025 | VMR (41 CT + 44 MR); AVT (external) | [✅](https://github.com/numisveinsson/SeqSeg) | [✅](https://zenodo.org/records/15020477) | ✅ | Dice +0.017 / +0.029 over 2D / 3D nnU-Net (VMR CT test); +0.065 Dice on AVT |
+| [SIRE: Scale-invariant, rotation-equivariant estimation of artery orientations using graph neural networks](https://doi.org/10.1016/j.media.2025.103467) (SIRE) | MedIA | 2025 | ASOCA (40), VMR, in-house AAA | [✅](https://github.com/Dieuwertje97/SIRE) | ❌ | ✅ | ASOCA tracking recall ≥0.9 with ≤15 seeds; trained on aorta, transfers to coronaries |
+| [Multi-Resolution 3D Convolutional Neural Networks for Automatic Coronary Centerline Extraction in Cardiac CT Angiography Scans](https://doi.org/10.1109/ISBI48211.2021.9434002) (AuCoTrack) | ISBI | 2021 | CAT08; in-house CCTA (43) | — | — | ✅ | CAT08 OV 93.6%, OT 96.4% |
+| [Branch-Aware Double DQN for Centerline Extraction in Coronary CT Angiography](https://doi.org/10.1007/978-3-030-59725-2_4) (BEACCE) | MICCAI | 2020 | CAT08 | [✅](https://github.com/PerceptionComputingLab/BEACCE) | ❌ | — | Full coronary tree from a single seed (deep reinforcement learning) |
+| [DeepCenterline: A Multi-task Fully Convolutional Network for Centerline Extraction](https://doi.org/10.1007/978-3-030-20351-1_34) (DeepCenterline) | IPMI | 2019 | In-house CCTA (620) | — | — | — | Patient-level success 88.8% vs. 54.3% for minimal-path baseline |
+| [Coronary artery centerline extraction in cardiac CT angiography using a CNN-based orientation classifier](https://doi.org/10.1016/j.media.2018.10.005) (CNNTracker) | MedIA | 2019 | CAT08 | [✅](https://github.com/iolag/CNNTracker) | ❌ | — | CAT08 tracking with a single seed point |
 
 ### Coronary Artery Labeling
 
 | Paper | Venue | Year | Dataset | Code | Weights | Ext. Val. | Metrics |
 |---|:---:|:---:|---|:---:|:---:|:---:|---|
-| | | | | | | | |
+| [LWT-ARTERY-LABEL: A Lightweight Framework for Automated Coronary Artery Identification](https://arxiv.org/abs/2508.06874) | EMBC | 2025 | Coronary Atlas (380 train), GeoCAD (70), orCaScore (72, external) | — | — | ✅ | F1 93.2% (GeoCAD), 93.3% (orCaScore) |
+| [Topology-Preserving Automatic Labeling of Coronary Arteries via Anatomy-aware Connection Classifier](https://arxiv.org/abs/2307.11959) (TopoLab) | MICCAI | 2023 | orCaScore (72, labels released); in-house (1,200) | ⚠️ labels only | ❌ | ❌ | Weighted F1 87.2% (orCaScore), 92.2% (in-house) |
+| [Automated Coronary Arteries Labeling Via Geometric Deep Learning](https://arxiv.org/abs/2212.00386) | ISBI | 2023 | In-house CCTA (141, 13 SCCT segments) | — | — | ❌ | Weighted F1 0.805 (5-fold CV) |
+| [Graph attention networks for segment labeling in coronary artery trees](https://doi.org/10.1117/12.2581219) | SPIE MI | 2021 | In-house CCTA (71) | — | — | — | F1 92.4% |
+| [CPR-GCN: Conditional Partial-Residual Graph Convolutional Network in Automated Anatomical Labeling of Coronary Arteries](https://arxiv.org/abs/2003.08560) (CPR-GCN) | CVPR | 2020 | In-house CCTA (511) | ❌ | ❌ | ❌ | mF1 0.955 (5-fold CV) |
+| [Automated anatomical labeling of coronary arteries via bidirectional tree LSTMs](https://doi.org/10.1007/s11548-018-1884-6) (TreeLab-Net) | IJCARS | 2019 | In-house CCTA (436) | — | — | ❌ | AUC >97% for LM/LAD/LCX/RCA |
 
 ### Lumen Segmentation
 
 | Paper | Venue | Year | Dataset | Code | Weights | Ext. Val. | Metrics |
 |---|:---:|:---:|---|:---:|:---:|:---:|---|
 | [World of Forms: Deformable geometric templates for one-shot surface meshing in coronary CT angiography](https://doi.org/10.1016/j.media.2025.103582) (WoF) – coronary lumen, LV, myocardium, pericardium meshes | MedIA | 2025 | Private CCTA; MM-WHS (external) | [✅](https://github.com/RoelvH97/WoF) | ❌ | ✅ | — |
+| [Segmentation and Vascular Vectorization for Coronary Artery by Geometry-Based Cascaded Neural Network](https://doi.org/10.1109/TMI.2024.3435714) | IEEE TMI | 2025 | CCA-200 (200), ASOCA (40) | [✅](https://github.com/csuzbw/Geometry_Segmentation_for_Coronary_Artery) | ❌ | — | Dice 0.778 (CCA-200), 0.895 (ASOCA) |
+| [Automated segmentation of normal and diseased coronary arteries – The ASOCA challenge](https://doi.org/10.1016/j.compmedimag.2022.102049) (ASOCA) | CMIG | 2022 | ASOCA (40 train / 20 test) | [✅](https://github.com/ramtingh/ASOCA_MICCAI2020_Evaluation) (evaluation) | ❌ | — | Challenge summary; Dice / HD leaderboard |
+| [Graph Convolutional Networks for Coronary Artery Segmentation in Cardiac CT Angiography](https://arxiv.org/abs/1908.05343) | GLMI | 2019 | Rotterdam stenosis framework (78 segments) | — | — | ❌ | Dice 0.75 / 0.73 (healthy / diseased) |
 
 ### Plaque Segmentation & Classification
 
 | Paper | Venue | Year | Dataset | Code | Weights | Ext. Val. | Metrics |
 |---|:---:|:---:|---|:---:|:---:|:---:|---|
-| | | | | | | | |
+| [ViTAL-CT: Vision Transformers for High-Risk Plaque Classification in Coronary CTA](https://doi.org/10.1007/978-3-032-04978-0_65) (ViTAL-CT) | MICCAI | 2025 | SCOT-HEART (3,068 coronary arteries) | [✅](https://github.com/JZCambridge/ViTAL-CT-MICCAI25) | ❌ | ❌ | High-risk plaque AUC 0.82 (segmentation-free) |
+| [PlaqueViT: a vision transformer model for fully automatic vessel and plaque segmentation in coronary computed tomography angiography](https://doi.org/10.1007/s00330-025-11410-w) (PlaqueViT) | Eur Radiol | 2025 | SCAPIS (463 train / 123 test); Linköping external (28) | ❌ | ❌ | ✅ | Plaque Dice 0.55, ICC 0.93 vs. expert; plaque detection sens 97% / spec 76% |
+| [Automatic Coronary Artery Plaque Quantification and CAD-RADS Prediction using Mesh Priors](https://doi.org/10.1109/TMI.2023.3326243) (FanCNN) | IEEE TMI | 2024 | Private (2,407 CCTA, 3 centers); CLS12 | [✅](https://github.com/RoelvH97/FanCNN) | ❌ | ✅ | Plaque volume ICC 0.85 (total); CAD-RADS weighted κ 0.75 (hold-out, n=300), 0.71 (external, n=658) |
+| [Deep learning–based atherosclerotic coronary plaque segmentation on coronary CT angiography](https://doi.org/10.1007/s00330-022-08801-8) | Eur Radiol | 2022 | 308 patients (3,035 plaques); external 50 | — | — | ✅ | Total plaque ICC 0.88; external 0.62 → 0.94 after transfer learning |
+| [Deep learning-enabled coronary CT angiography for plaque and stenosis quantification and cardiac risk prediction: an international multicentre study](https://doi.org/10.1016/S2589-7500(22)00022-X) | Lancet Digit Health | 2022 | 11 sites, 921 train; external 175; IVUS 50; SCOT-HEART 1,611 | ⚠️ | ❌ | ✅ | Total plaque volume ICC 0.964 (0.949 vs. IVUS); TPV ≥238.5 mm³ → MI HR 5.36 |
 
 ### Stenosis Detection & Quantification
 
 | Paper | Venue | Year | Dataset | Code | Weights | Ext. Val. | Metrics |
 |---|:---:|:---:|---|:---:|:---:|:---:|---|
-| | | | | | | | |
+| [Diagnostic accuracy in coronary CT angiography analysis: artificial intelligence versus human assessment](https://doi.org/10.1136/openhrt-2024-003115) – commercial: Cleerly AI-QCT | Open Heart | 2025 | PACIFIC-1 trial (208 patients), invasive QCA reference | ❌ | ❌ | ✅ | Per-patient AUC 0.91 (AI) vs. 0.77–0.79 (readers) |
+| [AI Evaluation of Stenosis on Coronary CTA, Comparison With Quantitative Coronary Angiography and Fractional Flow Reserve: A CREDENCE Trial Substudy](https://doi.org/10.1016/j.jcmg.2021.10.020) – commercial: Cleerly AI-QCT | JACC CVI | 2023 | CREDENCE (303 patients, 848 vessels) with QCA + FFR | — | — | ✅ | ≥50% stenosis per-patient sens 94% / spec 68%; ICC 0.73 vs. QCA |
+| [Automatic CAD-RADS Scoring Using Deep Learning](https://arxiv.org/abs/2010.01963) | MICCAI | 2020 | Private (2,867 patients) | ❌ | ❌ | — | AUC 0.923 (needs invasive work-up), 0.914 (CAD yes/no) |
+| [CNN-CASS: CNN for Classification of Coronary Artery Stenosis Score in MPR Images](https://arxiv.org/abs/2001.08593) (CNN-CASS) | CVWW | 2020 | Private curved MPR (708 train / 105 test) | [✅](https://github.com/ucuapps/CoronaryArteryStenosisScoreClassification) | ❌ | ❌ | 3-class stenosis patient-level accuracy 80% |
+| [Performance of a deep learning algorithm for the evaluation of CAD-RADS classification with CCTA](https://doi.org/10.1016/j.atherosclerosis.2019.12.001) | Atherosclerosis | 2020 | Single-center (288) | — | — | ❌ | CAD-RADS 0 vs. >0 accuracy 86%; 0–2 vs. 3–5 accuracy 71% |
+| [Deep Learning Analysis of Coronary Arteries in Cardiac CT Angiography for Detection of Patients Requiring Invasive Coronary Angiography](https://doi.org/10.1109/TMI.2019.2953054) | IEEE TMI | 2020 | 187 patients (137 with invasive FFR) | ❌ | ❌ | ❌ | AUC 0.81 artery-level, 0.87 patient-level |
+| [A Recurrent CNN for Automatic Detection and Classification of Coronary Artery Plaque and Stenosis in Coronary CT Angiography](https://doi.org/10.1109/TMI.2018.2883807) (RCNN) | IEEE TMI | 2019 | Single-center (163) | ❌ | ❌ | ❌ | Plaque type accuracy 0.77; stenosis significance accuracy 0.80 |
+| [Structured learning algorithm for detection of nonobstructive and obstructive coronary plaque lesions from computed tomography angiography](https://doi.org/10.1117/1.JMI.2.1.014003) | J Med Imaging | 2015 | Private (42 patients) | ❌ | ❌ | ❌ | Per-segment sensitivity 93%, specificity 95%, AUC 0.94 (10-fold CV) |
 
 ### Coronary Artery Calcium Scoring
 
 | Paper | Venue | Year | Dataset | Code | Weights | Ext. Val. | Metrics |
 |---|:---:|:---:|---|:---:|:---:|:---:|---|
 | [A Manually Annotated, Open-Source Dataset for Coronary, Aortic, and Valvular Calcium Segmentation in Non-Gated Chest CT](https://doi.org/10.1002/ima.70311) | IJIST | 2026 | COCA non-gated (203) | [✅](https://github.com/datadoc1/COCASegmentations) | ❌ | ❌ | YOLOv8m-Seg baseline: mask mAP50 14.4% (internal split, n=42) |
+| [Deep Learning of Coronary Calcium Scores From PET/CT Attenuation Maps Accurately Predicts Adverse Cardiovascular Events](https://doi.org/10.1016/j.jcmg.2022.06.006) | JACC CVI | 2023 | 9,543 CT (train); external PET/CT 4,331 | — | — | ✅ | MACE HR up to 3.2 across CAC categories; <6 s per scan |
+| [Learning coronary artery calcium scoring in coronary CTA from non-contrast CT using unsupervised domain adaptation](https://doi.org/10.3389/fcvm.2022.981901) | Front Cardiovasc Med | 2022 | NLST (1,687), cardiac NCCT (200), CCTA (200 unlabeled, 313 test) | [✅](https://github.com/qurAI-amsterdam/CACscoringUsingDomainAdaptation) | ❌ | ❌ | CAC on CCTA: sensitivity 0.41 → 0.80 |
+| [Deep convolutional neural networks to predict cardiovascular risk from computed tomography](https://doi.org/10.1038/s41467-021-20966-2) (DeepCAC) | Nat Commun | 2021 | FHS, NLST, PROMISE, ROMICAT-II (20,084 individuals) | [✅](https://github.com/AIM-Harvard/DeepCAC) | ✅ | ✅ | High agreement with manual CAC; independent predictor of cardiovascular events |
+| [Automated coronary calcium scoring using deep learning with multicenter external validation](https://doi.org/10.1038/s41746-021-00460-1) | npj Digit Med | 2021 | Stanford gated & non-gated, MESA; external 4 sites (303) | ⚠️ | ❌ | ✅ | Gated κ 0.89; non-gated external κ 0.58–0.80 |
+| [Deep Learning for Automatic Calcium Scoring in CT: Validation Using Multiple Cardiac CT and Chest CT Protocols](https://doi.org/10.1148/radiol.2020191621) | Radiology | 2020 | 7,240 participants, 6 CT protocols | [✅](https://github.com/qurAI-amsterdam/calcium-scoring) | [⚠️](https://grand-challenge.org/algorithms/calcium-scoring-in-ct-showing-the-heart/) | ✅ | CAC ICC 0.85–0.99; risk-category κ 0.92 |
+| [Automatic Calcium Scoring in Low-Dose Chest CT Using Deep Neural Networks With Dilated Convolutions](https://doi.org/10.1109/TMI.2017.2769839) | IEEE TMI | 2018 | NLST (1,744 LDCT) | [✅](https://github.com/qurAI-amsterdam/calcium-scoring) | [⚠️](https://grand-challenge.org/algorithms/calcium-scoring-in-ct-showing-the-heart/) | ❌ | CAC F1 0.89; risk-category κ 0.91 |
 
 <!-- Candidates to verify: DeepCAC2, S2CAC -->
 
@@ -306,31 +344,75 @@ Papers are listed newest first. Columns:
 
 | Paper | Venue | Year | Dataset | Code | Weights | Ext. Val. | Metrics |
 |---|:---:|:---:|---|:---:|:---:|:---:|---|
-| | | | | | | | |
+| [Physics-informed deep learning surrogate for near-real-time non-invasive coronary fractional flow reserve estimation](https://doi.org/10.1016/j.bspc.2026.111024) | BSPC | 2026 | Synthetic (1,014 idealized LAD stenosis CFD cases) | ❌ | ❌ | ❌ | FFR MAE 0.0017 vs. CFD (synthetic test, n=102); ~59 ms per case |
+| [Learning hemodynamic scalar fields on coronary artery meshes: A benchmark of geometric deep learning models](https://doi.org/10.1016/j.compbiomed.2025.110477) | Comput Biol Med | 2025 | Synthetic (1,500 bifurcations); private (105 CCTA geometries) | ⚠️ | ❌ | ❌ | Best (LaB-GATr): vFFR accuracy 0.79 vs. CFD; 0.71 vs. invasive FFR (small subset) |
+| [Deep vectorised operators for pulsatile hemodynamics estimation in coronary arteries from a steady-state prior](https://doi.org/10.1016/j.cmpb.2025.108958) | CMPB | 2025 | Private (74 CCTA-derived coronary models) | [✅](https://github.com/sukjulian/deep-vectorised-operators) | ❌ | ❌ | Pulsatile velocity & pressure disparity 0.368 (test, n=15) |
+| Non-invasive complete hemodynamic model to investigate the effects of multi-stenosis in patient-specific coronary arteries – CFD study (not AI) | ESM 2025 | 2025 | 1 patient-specific CCTA + virtual stenoses | ❌ | — | ❌ | Simulated iFR 0.80 (70% LAD), 0.76 (70% RCA) |
+| [Diagnostic Accuracy of a Machine-Learning Approach to Coronary CT Angiography-Based Fractional Flow Reserve: Result From the MACHINE Consortium](https://doi.org/10.1161/CIRCIMAGING.117.007217) – commercial: Siemens | Circ CVI | 2018 | 5 centers (351 patients, 525 vessels) with invasive FFR | — | — | ✅ | AUC 0.84 vs. CCTA 0.69; r = 0.997 vs. CFD CT-FFR |
+
+### CAD Diagnosis & Risk Prediction
+
+| Paper | Venue | Year | Dataset | Code | Weights | Ext. Val. | Metrics |
+|---|:---:|:---:|---|:---:|:---:|:---:|---|
+| [An Attention-Based Multi-Modal Network Framework for Cardiovascular Disease Detection and Grading](https://doi.org/10.48084/etasr.19001) (HARM-Net) | ETASR | 2026 | MultiD4CAD (CCTA + clinical), MIMIC-IV, UK Biobank, Cleveland | ❌ | ❌ | ❌ | MultiD4CAD: accuracy 93.2%, F1 91.7%, AUC 0.967 |
+| [Inflammatory risk and cardiovascular events in patients without obstructive coronary artery disease: the ORFAN multicentre, longitudinal cohort study](https://doi.org/10.1016/S0140-6736(24)00596-8) (ORFAN) – commercial: Caristo AI-Risk | Lancet | 2024 | ORFAN (40,091 patients, 8 UK hospitals) | — | — | ✅ | FAI-Score raised in 3 arteries: cardiac mortality HR 29.8; AI-Risk very-high MACE HR 4.68 |
+| [Machine learning to predict the long-term risk of myocardial infarction and cardiac death based on clinical risk, coronary calcium, and epicardial adipose tissue: a prospective study](https://doi.org/10.1093/cvr/cvz321) | Cardiovasc Res | 2020 | EISNER (1,912; 14.5-year follow-up) | — | — | ❌ | XGBoost + DL-EAT + CAC AUC 0.82 vs. ASCVD 0.77 |
+| [A novel machine learning-derived radiotranscriptomic signature of perivascular fat improves cardiac risk prediction using coronary CT angiography](https://doi.org/10.1093/eurheartj/ehz592) (FRP) | Eur Heart J | 2019 | 167 fat biopsies; CRISP-CT + SCOT-HEART (5,487) | — | — | ✅ | Fat radiomic profile external C-statistic 0.77 for 5-year MACE |
+| [Deep learning analysis of the myocardium in coronary CT angiography for identification of patients with functionally significant coronary artery stenosis](https://doi.org/10.1016/j.media.2017.11.008) | MedIA | 2018 | 166 patients with invasive FFR | — | — | ❌ | LV myocardium features → AUC 0.74 for functionally significant stenosis |
+
+<details>
+<summary>Notes</summary>
+
+- **HARM-Net:** multimodal severity grading (imaging, ECG, EHR, demographics). The paper describes MultiD4CAD as 450 patients, while the public release contains 118 CCTA scans.
+
+</details>
 
 ### Coronary Anomalies
 
 | Paper | Venue | Year | Dataset | Code | Weights | Ext. Val. | Metrics |
 |---|:---:|:---:|---|:---:|:---:|:---:|---|
 | [AI-based detection and classification of anomalous aortic origin of coronary arteries using coronary CT angiography images](https://doi.org/10.1038/s41467-025-58362-9) | Nat Commun | 2025 | Private (Bern; 2,376 patients, 4,128 CCTA) | [✅](https://github.com/AI-in-Cardiovascular-Medicine/AAOCA) | ✅ | ✅ | — |
+| [A computational approach for intramural length estimation in anomalous aortic origin of a coronary artery](https://doi.org/10.3389/fcvm.2025.1721523) | Front Cardiovasc Med | 2025 | Surgical AAOCA CTA (58) | — | — | ❌ | Intramural length RMSE 3.4 mm vs. surgery (radiologists 3.2 mm) |
+| [Automatic 3D Segmentation and Identification of Anomalous Aortic Origin of the Coronary Arteries Combining Multi-view 2D Convolutional Neural Networks](https://doi.org/10.1007/s10278-023-00950-6) | JIIM | 2024 | Single-center CTA (124) | ❌ | ❌ | ❌ | Dice 0.95 aortic root, 0.84 coronaries; AAOCA accuracy 1.0 (n=13 test) |
+| [Deep learning reconstruction for coronary CT angiography in patients with origin anomaly, stent or bypass graft](https://doi.org/10.1007/s11547-024-01846-3) | Radiol Med | 2024 | 6,063 train; 812 external test (100 origin anomalies) | — | — | ✅ | Automatic CPR reconstruction success 97% in origin anomalies |
+| [Predicting recurrent chest pain in patients with myocardial bridging using explainable machine learning](https://doi.org/10.1186/s12880-026-02265-8) – myocardial bridging | BMC Med Imaging | 2026 | Multicenter CCTA (174) | — | — | — | AUC 0.804 (independent test) |
 
 ### Cardiac Chamber Segmentation
 
 | Paper | Venue | Year | Dataset | Code | Weights | Ext. Val. | Metrics |
 |---|:---:|:---:|---|:---:|:---:|:---:|---|
 | [A Unified Framework for Comprehensive Cardiac CT Segmentation and Phenotyping: Human-in-the-Loop Data Annotation, Vision Foundation Model Development, Multicenter Evaluation and Clinical Validation](https://arxiv.org/abs/2607.11287) (CCT-FM) | arXiv | 2026 | AI-CVM Cardiac-CT (1,000 train, 598 external test); 60k unlabeled CT for pretraining | [✅](https://github.com/AI-in-Cardiovascular-Medicine/CCT-FM) | ❌ | ✅ | 14 structures (chambers, LAA, myocardium, coronaries, great vessels, EAT/PAT); mean Dice 96.3% with CTAug (5 external sets) |
+| [Transformer-based cardiac substructure segmentation from contrast and non-contrast computed tomography for radiotherapy planning](https://doi.org/10.1016/j.phro.2026.101011) (SMIT-HeartSubSeg) | phiRO | 2026 | Private MSKCC RT planning CT (180 lung cancer pts; contrast + non-contrast) | [✅](https://github.com/The-Veeraraghavan-Lab/SMIT-HeartSubSeg) | ❌ | ✅ | 9 substructures (chambers, great vessels); HD95 6.6 mm (lung), 10.0 mm (external breast cohort, n=65) |
+| [Clinical Validation and Prospective Deployment of an Automated Deep Learning-Based Coronary Segmentation and Cardiac Toxicity Risk Prediction System](https://arxiv.org/abs/2511.14971) (ROCardS) | arXiv | 2025 | Private BWH/DFCI RT planning CT (560 train); Cedars-Sinai external (283) | [✅](https://github.com/AIM-Harvard/ROCardS) | ✅ | ✅ | Heart Dice 0.95, LAD Dice 0.87; AI LAD V15 associated with MACE |
+| [Deep learning-based whole-heart segmentation in 4D contrast-enhanced cardiac CT](https://doi.org/10.1016/j.compbiomed.2021.105191) | Comput Biol Med | 2022 | 1,509 patients (21,605 3D images) | ❌ | ❌ | ❌ | Dice 0.89 |
+| [Fully automatic cardiac four chamber and great vessel segmentation on CT pulmonary angiography using deep learning](https://doi.org/10.3389/fcvm.2022.983859) | Front Cardiovasc Med | 2022 | 200 CTPA + 20 external | ❌ | ❌ | ✅ | External Dice >0.87 (non-myocardial structures) |
+| [Automated MSCT Analysis for Planning Left Atrial Appendage Occlusion Using Artificial Intelligence](https://doi.org/10.1155/2022/5797431) | J Interv Cardiol | 2022 | 583 MSCT | ❌ | ❌ | ❌ | LA/LAA Dice 0.94; ostium diameter error −0.8 mm |
+| [Deep learning from dual-energy information for whole-heart segmentation in dual-energy and single-energy non-contrast-enhanced cardiac CT](https://doi.org/10.1002/mp.14451) | Med Phys | 2020 | 18 DECT + 290 non-contrast CT | ❌ | ❌ | — | Dice 0.897 on virtual non-contrast |
+| [Automatic segmentation of multiple cardiovascular structures from cardiac computed tomography angiography images using deep learning](https://doi.org/10.1371/journal.pone.0232573) | PLOS ONE | 2020 | 206 CCTA (multicenter registry) | ❌ | ❌ | — | Median Dice 0.820 overall; aorta 0.969 |
+| [Unsupervised Bidirectional Cross-Modality Adaptation via Deeply Synergistic Image and Feature Alignment for Medical Image Segmentation](https://arxiv.org/abs/2002.02255) (SIFA) – MR→CT domain adaptation | IEEE TMI | 2020 | MM-WHS (cardiac MR ↔ CT) | [✅](https://github.com/cchen-cc/SIFA) | [✅](https://www.dropbox.com/sh/787kmmuhvh3e3yb/AAC4qxBJTWwQ1UMN5psrN96ja?dl=0) | — | Unsupervised cardiac substructure segmentation on CT without CT labels |
+| [Evaluation of algorithms for Multi-Modality Whole Heart Segmentation: An open-access grand challenge](https://doi.org/10.1016/j.media.2019.101537) (MM-WHS) | MedIA | 2019 | MM-WHS (60 CT + 60 MRI) | — | ❌ | — | Challenge summary: 10 CT algorithms from 12 groups |
 
 ### Aortic Segmentation & Analysis
 
 | Paper | Venue | Year | Dataset | Code | Weights | Ext. Val. | Metrics |
 |---|:---:|:---:|---|:---:|:---:|:---:|---|
 | [AortaExplorer: AI-driven analysis of the aorta in CT images](https://doi.org/10.1007/s11517-026-03535-x) | MBEC | 2026 | TotalSegmentator-based; validated on Danish population cohorts | [✅](https://github.com/RasmusRPaulsen/AortaExplorer) | ✅ (TotalSegmentator) | ✅ | Aortic diameters compared with expert readings in >10,000 CTA scans |
+| [AI-based diagnosis of acute aortic syndrome from noncontrast CT](https://doi.org/10.1038/s41591-025-03916-z) (iAorta) | Nat Med | 2025 | 3,350 train; 7 external cohorts (18,463); real-world (137,525) | — | — | ✅ | Real-world sens 0.91–0.94, spec 0.99 |
+| [A CT-based deep learning system for automatic assessment of aortic root morphology for TAVI planning](https://arxiv.org/abs/2302.05378) | arXiv | 2023 | 310 CT train; 178 TAVI candidates | — | — | — | Aortic root Dice 0.93; annulus diameter bias 0.52 mm |
+| [Fully automated guideline-compliant diameter measurements of the thoracic aorta on ECG-gated CT angiography using deep learning](https://doi.org/10.21037/qims-21-142) | QIMS | 2021 | 405 ECG-gated CTA | ❌ | ❌ | ❌ | 87% of measurements within 5 mm of radiologist |
+| [Automatic Detection of the Aortic Annular Plane and Coronary Ostia from Multidetector Computed Tomography](https://doi.org/10.1155/2020/9843275) – TAVI planning | J Interv Cardiol | 2020 | 344 MDCT train; 100 validation | ❌ | ❌ | — | Coronary height R² = 0.8 vs. manual |
+| [Fully automatic segmentation of type B aortic dissection from CTA images enabled by deep learning](https://doi.org/10.1016/j.ejrad.2019.108713) | Eur J Radiol | 2019 | 276 TBAD CTA | ❌ | ❌ | ❌ | Dice true lumen 0.93, false lumen 0.91 |
 
 ### EAT & PAT Quantification
 
 | Paper | Venue | Year | Dataset | Code | Weights | Ext. Val. | Metrics |
 |---|:---:|:---:|---|:---:|:---:|:---:|---|
-| | | | | | | | |
+| [Deep learning for opportunistic, end-to-end automated assessment of epicardial adipose tissue in pre-interventional, ECG-gated spiral computed tomography](https://doi.org/10.1186/s13244-024-01875-6) | Insights Imaging | 2024 | 1,502 TAVR patients (contrast-enhanced ECG-gated CT) | [✅](https://github.com/ukb-rad-cfqiai/EAT_Assessment) | ⚠️ | — | EAT Dice 91.3%; end-to-end density MAD 2.2 HU |
+| [Deep learning analysis of epicardial adipose tissue to predict cardiovascular risk in heavy smokers](https://doi.org/10.1038/s43856-024-00475-1) | Commun Med | 2024 | FHS, PROMISE, NLST (2,164 development); NLST outcomes (24,090) | [✅](https://github.com/AIM-Harvard/DeepHeart) | — | ❌ | Heart Dice 0.95; EAT density adjusted HR 1.78 for CV mortality |
+| [AI-derived epicardial fat measurements improve cardiovascular risk prediction from myocardial perfusion imaging](https://doi.org/10.1038/s41746-024-01020-z) | npj Digit Med | 2024 | 8,781 patients, 4 sites (SPECT/PET attenuation CT) | — | — | ✅ | EAT volume ρ 0.91 vs. expert (external); <2 s per scan |
+| [Deep-Learning for Epicardial Adipose Tissue Assessment With Computed Tomography: Implications for Cardiovascular Risk Prediction](https://doi.org/10.1016/j.jcmg.2022.11.018) | JACC CVI | 2023 | ORFAN (3,720 CCTA); SCOT-HEART (1,558) | ❌ | ❌ | ✅ | CCC 0.970 vs. human; HR 1.28/SD for all-cause mortality |
+| [Standardized measurement of coronary inflammation using cardiovascular computed tomography: integration in clinical care as a prognostic medical device](https://doi.org/10.1093/cvr/cvab286) (CaRi-Heart / FAI-Score) – commercial: Caristo | Cardiovasc Res | 2021 | 3,912 CCTA (US 2,040; Europe 1,872) | ❌ | ❌ | ✅ | ΔC-statistic +0.085 (US), +0.149 (EU) |
+| [Fully Automated CT Quantification of Epicardial Adipose Tissue by Deep Learning: A Multicenter Study](https://doi.org/10.1148/ryai.2019190045) | Radiol AI | 2019 | 850 non-contrast CAC CT (multi-cohort) | ❌ | ❌ | — | R = 0.974 vs. experts; 1.57 s per scan |
 
 <!-- Candidates to verify: FAnCNN -->
 
@@ -338,25 +420,41 @@ Papers are listed newest first. Columns:
 
 | Paper | Venue | Year | Dataset | Code | Weights | Ext. Val. | Metrics |
 |---|:---:|:---:|---|:---:|:---:|:---:|---|
-| | | | | | | | |
+| [Clinical evaluation of a motion correction software based on partial angle reconstruction in coronary CT angiography](https://doi.org/10.1007/s10554-026-03678-w) – commercial: Canon CLEAR Motion Cardiac | Int J Cardiovasc Imaging | 2026 | Private (62 patients, HR > 70 bpm) | ❌ | ❌ | ❌ | Diagnostic-quality patients 64.5% → 80.6% (reader 1), 69.4% → 88.7% (reader 2) |
+| [Deep Learning-Based Cardiac CT Coronary Motion Correction Method with Temporal Weight Adjustment: Clinical Data Evaluation](https://doi.org/10.1007/s10278-025-01683-4) (TW-MoCoNet) | J Imaging Inform Med | 2026 | Private (114 CCTA, multi-center) | ❌ | ❌ | ❌ | Per-patient interpretability 73.1% → 84.6% (n=67) |
+| [NoiseNet, a fully automatic noise assessment tool that can identify non-diagnostic CCTA examinations](https://doi.org/10.1007/s10554-024-03130-x) | Int J Cardiovasc Imaging | 2024 | SCAPIS (244 CCTA for development) | ❌ | ❌ | ❌ | Aortic root Dice 0.96; AUC 0.80 (SNR) for non-diagnostic scans |
+| [Deep learning-based coronary artery motion estimation and compensation for short-scan cardiac CT](https://doi.org/10.1002/mp.14927) (Deep PAMoCo) | Med Phys | 2021 | Simulated + clinical cardiac CT | ❌ | ❌ | — | CT-value error ~25 HU along artery (vs. up to 300 HU uncorrected) |
+| [Motion estimation and correction in cardiac CT angiography images using convolutional neural networks](https://doi.org/10.1016/j.compmedimag.2019.06.001) (CoMPACT) | CMIG | 2019 | 19 clinical (simulated motion) + 12 real-artifact cases | ❌ | ❌ | — | Artifact score 3.08 → 2.28 |
+| [Motion artifact recognition and quantification in coronary CT angiography using convolutional neural networks](https://doi.org/10.1016/j.media.2018.11.003) (CoMoFACT) | MedIA | 2019 | 17 clinical CCTA (simulated) + 8 real-artifact cases | ❌ | ❌ | — | Accuracy 93.3% |
+| [Automated estimation of image quality for coronary computed tomographic angiography using machine learning](https://doi.org/10.1007/s00330-018-5348-8) | Eur Radiol | 2018 | 297 CCTA | ❌ | ❌ | ❌ | Validation AUC 0.96; test κ 0.67 |
 
 ### CT Reconstruction & Enhancement
 
 | Paper | Venue | Year | Dataset | Code | Weights | Ext. Val. | Metrics |
 |---|:---:|:---:|---|:---:|:---:|:---:|---|
-| | | | | | | | |
+| [Ability of Deep Learning Image Reconstruction to Preserve Detail and Remove Noise in Coronary Computed Tomography Angiography: A Clinical Analysis](https://doi.org/10.1097/RCT.0000000000001866) – commercial: GE TrueFidelity | J Comput Assist Tomogr | 2026 | Private (19 patients) | ❌ | ❌ | ❌ | High-strength DLIR: higher CNR (P ≤ 0.006) with negligible loss of edge detail |
+| [Super-Resolution Deep Learning Reconstruction for Coronary CT Angiography: stenosis assessment and CAD-RADS reclassification](https://doi.org/10.1148/radiol.252163) (SR-DLR) | Radiology | 2026 | 204 participants, 10 hospitals (prospective) | ❌ | ❌ | ✅ | Lesion AUC 0.97 vs. 0.90 (hybrid IR); 20% CAD-RADS reclassified |
+| [Improved noise reduction in photon-counting detector CT using prior knowledge-aware iterative denoising neural network](https://doi.org/10.1117/1.JMI.11.S1.S12804) (PKAID-Net) – photon-counting CT | J Med Imaging | 2024 | 10 CCTA on photon-counting CT | ❌ | ❌ | ❌ | Noise −96% vs. FBP, −65% vs. IR |
+| [Cycle Consistent Adversarial Denoising Network for Multiphase Coronary CT Angiography](https://doi.org/10.1002/mp.13284) | Med Phys | 2019 | Multiphase CCTA (unpaired low/routine dose) | ⚠️ | ❌ | — | Qualitative: better visual grading |
 
 ### Foundation Models & VLMs
 
 | Paper | Venue | Year | Dataset | Code | Weights | Ext. Val. | Metrics |
 |---|:---:|:---:|---|:---:|:---:|:---:|---|
+| [CORA: Generalizable coronary artery disease assessment and risk stratification from coronary CT angiography using pathology-centric representation learning](https://arxiv.org/abs/2603.24847) (CORA) | arXiv | 2026 | 10,138 unlabeled CCTA (pretraining); plaque/MACE cohort with 2,108 external (8 hospitals); ImageCAS | [✅](https://github.com/Advanced-AI-in-Medicine-and-Physics-Lab/CORA) | ⚠️ encoder only | ✅ | External AUROC: calcified plaque 0.93, non-calcified 0.71; 30-day MACE 0.76 |
 | [Generalist foundation models from a multimodal dataset for 3D computed tomography](https://arxiv.org/abs/2403.17834) (CT-CLIP, CT-CHAT) – chest CT | Nat Biomed Eng | 2026 | CT-RATE (25,692 scans) | [✅](https://github.com/ibrahimethemhamamci/CT-CLIP) | ⚠️ | ✅ | Zero-shot multi-abnormality detection incl. cardiomegaly, coronary calcification, pericardial effusion |
+| [Cardiac-CLIP: A Vision-Language Foundation Model for 3D Cardiac CT Images](https://arxiv.org/abs/2507.22024) (Cardiac-CLIP) | arXiv | 2025 | ~131k CT (MAE pretraining incl. NLST); 11,106 cardiac CT–report pairs; 6,722 cases from 12 institutions | [✅](https://github.com/Sliver-g/Cardiac-CLIP) | [✅](https://drive.google.com/file/d/1fxvOIYb_xMHYmTlHAvDmcMBPdPn6-uCn/view?usp=drive_link) | ✅ | Functional stenosis AUC 0.782; prospective ACS prediction accuracy 0.802 |
 
 ### Automatic Radiology Report Generation
 
 | Paper | Venue | Year | Dataset | Code | Weights | Ext. Val. | Metrics |
 |---|:---:|:---:|---|:---:|:---:|:---:|---|
-| | | | | | | | |
+| [A multicenter benchmark and clinically structured metric for coronary CTA report generation](https://arxiv.org/abs/2609.00909) (CSM_CCTA) | arXiv | 2026 | 4 hospitals; 818 patient–report pairs (3,021 CCTA series) | [✅](https://openi.pcl.ac.cn/OpenMedIA/CSM_CCTA) | — | ✅ | Metric vs. radiologist scores r = 0.97; benchmarks 7 open 3D VLMs |
+| [Comparative evaluation of large language models for generating CAD-RADS 2.0-compliant diagnostic conclusions in cardiac CT reports](https://doi.org/10.1186/s13244-026-02285-6) | Insights Imaging | 2026 | 196 CCTA reports | ❌ | — | ❌ | Accuracy up to 91.8%; κ 0.63–0.77 |
+| [Large Language Models Versus Human Readers in CAD-RADS 2.0 Categorization of Coronary CT Angiography Reports](https://doi.org/10.1007/s10278-025-01704-2) | JIIM | 2025 | 180 internal + 327 external reports | ❌ | — | ✅ | o1 accuracy 90.7% internal, 95.7% external (cardiac radiologist 86.1%) |
+| [Leveraging GPT-4o for Automated Extraction and Categorization of CAD-RADS Features From Free-Text Coronary CT Angiography Reports: Diagnostic Study](https://doi.org/10.2196/70967) | JMIR Med Inform | 2025 | 999 Chinese free-text CCTA reports | [✅](https://github.com/lichao312214129/code_for_CAD-RADS) | — | ❌ | CAD-RADS accuracy 0.98–1.00 |
+| [Performance of large language models for CAD-RADS 2.0 classification derived from cardiac CT reports](https://doi.org/10.1016/j.jcct.2025.03.007) | JCCT | 2025 | 200 cardiac CT reports | ❌ | — | ❌ | Full CAD-RADS 2.0 incl. modifiers: GPT-4o 93%, Llama3-70b 92.5% |
+| [C2RG: Parameter-efficient Adaptation of 3D Vision and Language Foundation Model for Coronary CTA Report Generation](https://doi.org/10.1109/BIBM62325.2024.10821939) (C2RG) | IEEE BIBM | 2024 | 453 CCTA–report pairs (118 subjects) | ❌ | ❌ | ❌ | NLG metrics vs. 6 report-generation baselines |
 
 ---
 
@@ -395,6 +493,8 @@ Models with **actually downloadable weights**. ⚠️ = free registration or lic
 | **VISTA3D** (MONAI) | 127 structures incl. heart, aorta, LAA, pulmonary veins | CT | 20+ public datasets | [✅](https://github.com/Project-MONAI/VISTA) | [✅](https://huggingface.co/MONAI/VISTA3D-HF) | [arXiv](https://arxiv.org/abs/2406.05285) |
 | **Platipy** cardiac substructures | Whole heart + 17 substructures (chambers, great vessels, coronaries, valves) | Radiotherapy planning chest CT | 300 CT (whole heart), 30-CT atlas | [✅](https://github.com/pyplati/platipy) | [✅](https://zenodo.org/records/6585664) · [atlas](https://zenodo.org/records/6592437) | [Phys Eng Sci Med](https://doi.org/10.1007/s13246-023-01231-w) |
 | **CaSuSt** | Heart, 4 chambers, RCA, LAD, LCX | Non-contrast radiotherapy planning chest CT | 160 CT | [✅](https://github.com/LennyN95/CaSuSt) | [✅](https://zenodo.org/records/7836696) | Physica Medica 2022 |
+| **ROCardS** | Heart, 4 chambers, LM, LAD, LCX, RCA, PDA (cardiac dose / toxicity risk) | Radiotherapy planning chest CT | 560 CT (BWH/DFCI) | [✅](https://github.com/AIM-Harvard/ROCardS) | [✅](https://github.com/AIM-Harvard/ROCardS/tree/main/ROCardS/data/models) | [arXiv](https://arxiv.org/abs/2511.14971) |
+| **ncLVMass-Net** (NTU) | LV myocardium segmentation & LV mass estimation | Non-contrast cardiac CT | 2,021 patients (Taiwan) | [✅](https://github.com/AI-Application-and-Integration-Lab/ncLVMass-Net) | [✅](https://huggingface.co/AI2Lab-NTU/ncLVMass-Net) | — |
 | **AortaSeg24 2nd place** (Hierarchical Semantic Learning) | Aortic branches & zones (23 classes) | CTA | AortaSeg24 (50) | [✅](https://github.com/PengchengShi1220/AortaSeg24) | [✅](https://huggingface.co/spc819/AortaSeg24) | [arXiv](https://arxiv.org/abs/2511.14187) |
 
 ### Pericardium
@@ -410,6 +510,8 @@ Models with **actually downloadable weights**. ⚠️ = free registration or lic
 |---|---|---|---|:---:|:---:|:---:|
 | **CT-CLIP** | Zero-shot abnormality detection (incl. cardiomegaly, coronary calcification, pericardial effusion) | Non-contrast chest CT | CT-RATE (25,692 scans) | [✅](https://github.com/ibrahimethemhamamci/CT-CLIP) | [⚠️](https://huggingface.co/datasets/ibrahimhamamci/CT-RATE) | [arXiv](https://arxiv.org/abs/2403.17834) |
 | **CT-CHAT** | Chest CT visual question answering | Non-contrast chest CT | CT-RATE | [✅](https://github.com/ibrahimethemhamamci/CT-CHAT) | [⚠️](https://huggingface.co/datasets/ibrahimhamamci/CT-RATE) | [arXiv](https://arxiv.org/abs/2403.17834) |
+| **Cardiac-CLIP** | Cardiac CT vision-language model (zero-shot abnormalities, CAC grading, stenosis) | Cardiac CT | ~131k CT + 11,106 CT–report pairs | [✅](https://github.com/Sliver-g/Cardiac-CLIP) | [✅](https://drive.google.com/file/d/1fxvOIYb_xMHYmTlHAvDmcMBPdPn6-uCn/view?usp=drive_link) | [arXiv](https://arxiv.org/abs/2507.22024) |
+| **CORA** (encoder) | Pathology-centric CCTA representation (plaque, stenosis, MACE) | CCTA | 10,138 unlabeled CCTA | [✅](https://github.com/Advanced-AI-in-Medicine-and-Physics-Lab/CORA) | [✅](https://drive.google.com/file/d/1ATK9GbN5wt89HkSZRUI2z9WoFGNFfwbb/view?usp=sharing) | [arXiv](https://arxiv.org/abs/2603.24847) |
 
 <details>
 <summary><b>Code available, weights not released</b></summary>
@@ -421,6 +523,7 @@ Models with **actually downloadable weights**. ⚠️ = free registration or lic
 - **CCT-FM** – cardiac CT foundation model and 14-structure whole-heart segmentation; weights announced but no download link yet ([GitHub](https://github.com/AI-in-Cardiovascular-Medicine/CCT-FM) · [arXiv](https://arxiv.org/abs/2607.11287))
 - **CNNTracker** – coronary centerline extraction, trained on CAT08 ([GitHub](https://github.com/iolag/CNNTracker) · [MedIA](https://doi.org/10.1016/j.media.2018.10.005))
 - **FanCNN** – coronary plaque quantification and CAD-RADS prediction ([GitHub](https://github.com/RoelvH97/FanCNN) · [arXiv](https://arxiv.org/abs/2310.11297))
+- **SMIT-HeartSubSeg** – cardiac substructure segmentation for RT planning CT; the weight download link in the README is currently broken ([GitHub](https://github.com/The-Veeraraghavan-Lab/SMIT-HeartSubSeg) · [phiRO](https://doi.org/10.1016/j.phro.2026.101011))
 - **SEG.A. 2023 solution (Wodzinski)** – weights on request; can be run online on [Grand Challenge](https://grand-challenge.org/algorithms/sega_mw/) ([GitHub](https://github.com/MWod/SEGA_MW_2023))
 
 </details>
@@ -526,7 +629,14 @@ Deep learning CAC scoring models (DeepCAC2, AI-CAC, SEGMENT-CACS, S2CAC) are lis
 
 | Paper | Venue | Year | Topic | Link |
 |---|:---:|:---:|---|:---:|
-| | | | | |
+| [Towards Fixing Vessel Segmentation Breakage: A Systematic Review](https://doi.org/10.3390/jcm15156077) | J Clin Med | 2026 | Topology-preserving vessel segmentation (coronary, peripheral, abdominal CTA) | [DOI](https://doi.org/10.3390/jcm15156077) |
+| [Enhancing CCTA image quality: a review of deep learning approaches for advanced artifact correction and denoising](https://doi.org/10.1007/s10462-025-11311-w) | Artif Intell Rev | 2025 | CCTA artifact correction and denoising | [DOI](https://doi.org/10.1007/s10462-025-11311-w) |
+| [A systematic review on deep learning-enabled coronary CT angiography for plaque and stenosis quantification and cardiac risk prediction](https://doi.org/10.1016/j.ejro.2025.100652) | Eur J Radiol Open | 2025 | DL for CCTA plaque, stenosis and risk | [DOI](https://doi.org/10.1016/j.ejro.2025.100652) |
+| [Artificial Intelligence in Coronary Artery Calcium Scoring](https://doi.org/10.3390/jcm13123453) | J Clin Med | 2024 | AI for CAC scoring | [DOI](https://doi.org/10.3390/jcm13123453) |
+| [Roadmap on the use of artificial intelligence for imaging of vulnerable atherosclerotic plaque in coronary arteries](https://doi.org/10.1038/s41569-023-00900-3) | Nat Rev Cardiol | 2023 | AI for vulnerable plaque imaging | [DOI](https://doi.org/10.1038/s41569-023-00900-3) |
+| [Towards automated coronary artery segmentation: A systematic review](https://doi.org/10.1016/j.cmpb.2022.107015) | CMPB | 2022 | Coronary segmentation | [DOI](https://doi.org/10.1016/j.cmpb.2022.107015) |
+| [Artificial Intelligence in Coronary CT Angiography: Current Status and Future Prospects](https://doi.org/10.3389/fcvm.2022.896366) | Front Cardiovasc Med | 2022 | AI in CCTA overview | [DOI](https://doi.org/10.3389/fcvm.2022.896366) |
+| [Artificial intelligence in cardiovascular CT: Current status and future implications](https://doi.org/10.1016/j.jcct.2021.03.006) | JCCT | 2021 | AI in cardiac CT overview | [DOI](https://doi.org/10.1016/j.jcct.2021.03.006) |
 
 ---
 
@@ -534,7 +644,18 @@ Deep learning CAC scoring models (DeepCAC2, AI-CAC, SEGMENT-CACS, S2CAC) are lis
 
 | Guideline | Society | Year | Topic | Link |
 |---|:---:|:---:|---|:---:|
-| | | | | |
+| [Interpretation and reporting of coronary computed tomographic angiography (2026 update): An expert consensus document of the Society of Cardiovascular Computed Tomography](https://doi.org/10.1016/j.jcct.2026.08.014) | SCCT | 2026 | CCTA interpretation & reporting (replaces 2014) | [DOI](https://doi.org/10.1016/j.jcct.2026.08.014) |
+| [Use of AI in Cardiac CT and MRI: A Scientific Statement from the ESCR, EuSoMII, NASCI, SCCT, SCMR, SIIM, and RSNA](https://doi.org/10.1148/radiol.240516) | Multisociety | 2025 | AI in cardiac CT/MRI | [DOI](https://doi.org/10.1148/radiol.240516) |
+| [2024 ESC Guidelines for the management of chronic coronary syndromes](https://doi.org/10.1093/eurheartj/ehae177) | ESC | 2024 | Chronic coronary syndromes, role of CCTA | [DOI](https://doi.org/10.1093/eurheartj/ehae177) |
+| [Artificial Intelligence and Machine Learning for Cardiovascular Computed Tomography (CCT): A White Paper of the Society of Cardiovascular Computed Tomography (SCCT)](https://doi.org/10.1016/j.jcct.2024.08.003) | SCCT | 2024 | AI/ML in cardiac CT | [DOI](https://doi.org/10.1016/j.jcct.2024.08.003) |
+| [Standards for quantitative assessments by coronary computed tomography angiography (CCTA): An expert consensus document of the SCCT](https://doi.org/10.1016/j.jcct.2024.05.232) | SCCT | 2024 | Quantitative plaque & stenosis | [DOI](https://doi.org/10.1016/j.jcct.2024.05.232) |
+| [CAD-RADS™ 2.0 – 2022 Coronary Artery Disease-Reporting and Data System](https://doi.org/10.1016/j.jcct.2022.07.002) | SCCT/ACR/ACC/NASCI | 2022 | CAD-RADS 2.0 reporting | [DOI](https://doi.org/10.1016/j.jcct.2022.07.002) |
+| [2021 AHA/ACC/ASE/CHEST/SAEM/SCCT/SCMR Guideline for the Evaluation and Diagnosis of Chest Pain](https://doi.org/10.1161/CIR.0000000000001029) | AHA/ACC | 2021 | Chest pain evaluation | [DOI](https://doi.org/10.1161/CIR.0000000000001029) |
+| [SCCT 2021 Expert Consensus Document on Coronary Computed Tomographic Angiography](https://doi.org/10.1016/j.jcct.2020.11.001) | SCCT | 2021 | CCTA clinical use | [DOI](https://doi.org/10.1016/j.jcct.2020.11.001) |
+| [Computed tomography imaging in the context of TAVI/TAVR: An expert consensus document of the SCCT](https://doi.org/10.1016/j.jcct.2018.11.008) | SCCT | 2019 | TAVI/TAVR planning CT | [DOI](https://doi.org/10.1016/j.jcct.2018.11.008) |
+| [CAC-DRS: Coronary Artery Calcium Data and Reporting System. An expert consensus document of the SCCT](https://doi.org/10.1016/j.jcct.2018.03.008) | SCCT | 2018 | CAC reporting | [DOI](https://doi.org/10.1016/j.jcct.2018.03.008) |
+| [2016 SCCT/STR guidelines for coronary artery calcium scoring of noncontrast noncardiac chest CT scans](https://doi.org/10.1016/j.jcct.2016.11.003) | SCCT/STR | 2017 | CAC on non-gated chest CT | [DOI](https://doi.org/10.1016/j.jcct.2016.11.003) |
+| [SCCT guidelines for the performance and acquisition of coronary computed tomographic angiography](https://doi.org/10.1016/j.jcct.2016.10.002) | SCCT | 2016 | CCTA acquisition | [DOI](https://doi.org/10.1016/j.jcct.2016.10.002) |
 
 ---
 
