@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.svg" alt="Awesome Cardiac CT – From voxels to vessels" width="100%"></p>
+
 <h1 align="center">Awesome Cardiac CT <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a></h1>
 
 <p align="center"><b><i>From voxels to vessels.</i></b></p>

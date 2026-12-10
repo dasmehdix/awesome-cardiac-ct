@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="Awesome Cardiac CT: From voxels to vessels">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="0.6" stop-color="#121a33"/>
+      <stop offset="1" stop-color="#2a0f1c"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="230" cy="215" r="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff3b5c" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ff3b5c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="heart" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff5470" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#b3123a" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff5470"/>
+      <stop offset="1" stop-color="#ffb36b"/>
+    </linearGradient>
+    <linearGradient id="scan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5ad1ff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#5ad1ff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#5ad1ff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- background -->
+  <rect width="1280" height="400" fill="url(#bg)"/>
+  <rect width="1280" height="400" fill="url(#grid)"/>
+  <circle cx="230" cy="215" r="210" fill="url(#halo)"/>
+
+  <!-- CT gantry rings and crosshair -->
+  <g fill="none" stroke="#5ad1ff">
+    <circle cx="230" cy="215" r="175" stroke-opacity="0.16" stroke-width="1.5"/>
+    <circle cx="230" cy="215" r="150" stroke-opacity="0.10" stroke-width="1" stroke-dasharray="4 8"/>
+    <path d="M230 30v38M230 362v38M45 215h38M377 215h38" stroke-opacity="0.35" stroke-width="1.5"/>
+    <path d="M110 70a175 175 0 0 1 120-30" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- heart -->
+  <path d="M230 330C120 262 88 192 118 140C143 98 200 98 230 145C260 98 317 98 342 140C372 192 340 262 230 330Z"
+        fill="url(#heart)" stroke="#ff5470" stroke-opacity="0.55" stroke-width="2"/>
+
+  <!-- coronary tree -->
+  <g fill="none" stroke-linecap="round" filter="url(#glow)">
+    <g stroke="#ff6b81" stroke-width="4">
+      <path d="M238 140C246 146 251 150 256 156"/>
+      <path d="M256 156C252 200 246 252 232 318"/>
+      <path d="M256 156C290 150 320 166 332 204"/>
+      <path d="M222 140C190 150 142 170 136 215C132 247 160 281 204 306"/>
+    </g>
+    <g stroke="#ffb36b" stroke-width="2.5">
+      <path d="M251 196C266 204 278 214 288 228"/>
+      <path d="M247 240C260 248 270 258 277 272"/>
+      <path d="M306 160C312 178 316 196 316 218"/>
+      <path d="M150 180C160 192 168 204 175 218"/>
+      <path d="M138 236C148 244 156 250 168 256"/>
+    </g>
+  </g>
+  <g fill="#ffe3b0">
+    <circle cx="256" cy="156" r="4"/>
+    <circle cx="251" cy="196" r="3"/>
+    <circle cx="247" cy="240" r="3"/>
+    <circle cx="306" cy="160" r="3"/>
+    <circle cx="150" cy="180" r="3"/>
+    <circle cx="138" cy="236" r="3"/>
+  </g>
+
+  <!-- scan line -->
+  <rect x="70" y="214" width="320" height="2" fill="url(#scan)"/>
+
+  <!-- voxel accent -->
+  <g fill="#5ad1ff">
+    <rect x="1150" y="52" width="14" height="14" opacity="0.55"/>
+    <rect x="1168" y="52" width="14" height="14" opacity="0.30"/>
+    <rect x="1186" y="52" width="14" height="14" opacity="0.15"/>
+    <rect x="1168" y="70" width="14" height="14" opacity="0.45"/>
+    <rect x="1186" y="70" width="14" height="14" opacity="0.25"/>
+    <rect x="1186" y="88" width="14" height="14" opacity="0.40"/>
+  </g>
+
+  <!-- text -->
+  <g font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif">
+    <text x="470" y="150" fill="#9fb3d9" font-size="22" letter-spacing="6" font-weight="600">AWESOME LIST</text>
+    <text x="466" y="222" fill="#ffffff" font-size="76" font-weight="800">Cardiac <tspan fill="url(#title)">CT</tspan></text>
+    <text x="470" y="266" fill="#c9d4ea" font-size="26" font-style="italic">From voxels to vessels.</text>
+
+    <g font-size="17" font-weight="600" fill="#e8eefc">
+      <rect x="470" y="300" width="108" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#ff5470" stroke-opacity="0.6"/>
+      <text x="524" y="323" text-anchor="middle">Datasets</text>
+      <rect x="590" y="300" width="96" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#ff5470" stroke-opacity="0.6"/>
+      <text x="638" y="323" text-anchor="middle">Papers</text>
+      <rect x="698" y="300" width="186" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#ff5470" stroke-opacity="0.6"/>
+      <text x="791" y="323" text-anchor="middle">Pretrained Models</text>
+      <rect x="896" y="300" width="132" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#ff5470" stroke-opacity="0.6"/>
+      <text x="962" y="323" text-anchor="middle">Challenges</text>
+      <rect x="1040" y="300" width="84" height="34" rx="17" fill="#ffffff" fill-opacity="0.08" stroke="#ff5470" stroke-opacity="0.6"/>
+      <text x="1082" y="323" text-anchor="middle">Tools</text>
+    </g>
+  </g>
+</svg>
